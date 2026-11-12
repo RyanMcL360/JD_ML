@@ -40,3 +40,4 @@ for t in team_list:
     print(f"{t['full_name']} (ID: {t['id']})")
 
 #can access team endpoints with ID : team_list['id']
+#initial commit
