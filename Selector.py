@@ -325,7 +325,7 @@ def run_cli(predictor, schedule_df, today, days):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--days", type=int, default=7, help="how many days ahead to list")
+    ap.add_argument("--days", type=int, default=3, help="how many days ahead to list")
     ap.add_argument("--no-refresh", action="store_true", help="skip the live schedule fetch")
     ap.add_argument("--today", default=None, help="override today's date (YYYY-MM-DD)")
     args = ap.parse_args()
