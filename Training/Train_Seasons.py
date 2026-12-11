@@ -14,7 +14,7 @@ from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.metrics import log_loss, mean_absolute_error
 from sklearn.preprocessing import StandardScaler
 
-from Training.Train import DATA, MARGIN_TARGET, WIN_TARGET
+from Train import DATA, MARGIN_TARGET, WIN_TARGET
 
 RESULTS_DIR = Path("results")
 RESULTS_DIR.mkdir(exist_ok=True)
