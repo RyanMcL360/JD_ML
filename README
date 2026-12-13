@@ -1,0 +1,7 @@
+# To run this program, user must pull data from nba_api using source.py 
+# Once data is sourced successfully, all game log will be local to computer, then 
+# user can create features with features.py. This will turn the raw game log into targetable features
+# After curating features, user can train models with Train.py and Train_seasons.py, to train over multiple folds for 
+# both logistic/linear regression and random forest. The latter file is more vital to the end of the pipeline, so this must be run
+# All models should be saved at this point in results, and the user can now run the UI.py to launch the application. From there
+# they can select a game, view the results, go back to the list or quit
