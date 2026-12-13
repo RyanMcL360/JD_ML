@@ -19,7 +19,6 @@ from Train import DATA, MARGIN_TARGET, WIN_TARGET
 RESULTS_DIR = Path("results")
 RESULTS_DIR.mkdir(exist_ok=True)
 
-# Add more models here and they get evaluated in every fold automatically.
 CLASSIFIERS = {
     "LogReg": lambda: LogisticRegression(max_iter=1000),
     "RF": lambda: RandomForestClassifier(n_estimators=300, max_depth=5,

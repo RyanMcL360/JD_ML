@@ -23,7 +23,6 @@ def main():
     acc = accuracy_score(test[WIN_TARGET], rf.predict(test[feature_cols]))
     print(f"\nRandom forest test accuracy: {acc:.3f}")
 
-    # Permutation importance: how much does accuracy DROP if one feature is shuffled?
     perm = permutation_importance(rf, test[feature_cols], test[WIN_TARGET],
                                   n_repeats=20, random_state=42, scoring="accuracy")
     table = pd.DataFrame({

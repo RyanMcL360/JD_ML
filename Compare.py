@@ -19,7 +19,7 @@ from Scratch_methods import (Reg_normalEqn_LinReg, add_bias, computeCost_LinReg,
                         predict_proba_LogReg)
 from Training.Train import MARGIN_TARGET, WIN_TARGET, load_and_split
 
-ALPHA = 0.1          # learning rate (features are standardized, so this is safe)
+ALPHA = 0.1          # learning rate - learned this exact rate in ML
 NUM_ITERS = 1000
 LAMBDA = 1.0         # ridge strength
 FIG_DIR = Path("figures")
@@ -73,7 +73,7 @@ def compare_logistic(train, test, Xtr, Xte):
     ytr = train[WIN_TARGET].to_numpy(dtype=float)
     yte = test[WIN_TARGET].to_numpy(dtype=float)
 
-    # sklearn reference with (essentially) no regularization to match unregularized cost
+    # sklearn reference with no regularization to match unregularized cost
     sk = LogisticRegression(C=1e10, fit_intercept=False, max_iter=5000).fit(Xtr, ytr)
     theta_sk = sk.coef_[0]
 

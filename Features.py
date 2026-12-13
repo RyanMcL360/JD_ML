@@ -43,7 +43,7 @@ def clean_game_log(df):
     return df
 
 
-# ---------- 2. Per-team "before this game" features ----------
+# ---------- 2. Per-team "rolling" features ----------
 def add_team_features(df):
     """Every feature uses shift(1) first, so a game never sees its own result."""
     df = df.copy()
@@ -60,7 +60,7 @@ def add_team_features(df):
             lambda s: s.shift(1).rolling(WINDOW, min_periods=1).mean()
         )
 
-    # Rest days since previous game (across seasons is fine; caps handle offseason)
+    # Rest days since previous game 
     gap = df.groupby("TEAM_ID", sort=False)["GAME_DATE"].diff().dt.days
     df["REST_DAYS"] = gap.fillna(MAX_REST).clip(upper=MAX_REST)
     df["BACK_TO_BACK"] = (df["REST_DAYS"] == 1).astype(int)

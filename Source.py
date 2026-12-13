@@ -21,7 +21,7 @@ RAW_DIR.mkdir(parents=True, exist_ok=True)
 COMPLETED_SEASONS = ["2023-24", "2024-25", "2025-26"]
 CURRENT_SEASON = "2026-27"
 
-SLEEP_SECONDS = 2     # polite pause between API calls
+SLEEP_SECONDS = 2     # pause between API calls
 MAX_RETRIES = 3
 TIMEOUT = 60          # nba_api can be slow; default timeout is short
 
